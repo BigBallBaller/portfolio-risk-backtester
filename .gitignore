@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project: cached price data (reproducible via src/data.py, not committed)
+data/*.parquet
+data/*.csv
+!data/.gitkeep

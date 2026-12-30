@@ -1,0 +1,51 @@
+# Single source of truth for every tunable setting in the project.
+# src/config.py loads this into a typed Config object.
+
+seed: 42
+
+data:
+  tickers:
+    - SPY   # S&P 500 ETF (also the benchmark)
+    - QQQ   # Nasdaq-100 ETF
+    - TLT   # long-term Treasury ETF
+    - GLD   # gold ETF
+    - AAPL  # tech
+    - MSFT  # tech
+    - JPM   # financials
+    - BRK-B # financials
+    - JNJ   # healthcare
+    - UNH   # healthcare
+    - XOM   # energy
+    - CVX   # energy
+    - PG    # consumer staples
+    - COST  # consumer staples
+    - HON   # industrials
+    - CAT   # industrials
+  benchmark: SPY
+  start_date: "2015-01-01"
+  end_date: "2025-01-01"
+  min_history_days: 2000   # drop any ticker with fewer adjusted-close observations than this
+  cache_dir: data
+
+portfolios:
+  max_weight_per_asset: 0.25   # long-only cap; null/omit for uncapped
+  risk_free_rate_annual: 0.02  # used in Sharpe/Sortino and max-Sharpe optimization
+
+backtest:
+  rebalance_frequency: monthly   # monthly | weekly
+  lookback_window_days: 252      # trading days of history used to estimate mu/covariance at each rebalance
+  transaction_cost_bps: 10       # basis points per unit of turnover (one-way)
+  stress_periods:
+    covid_crash:
+      start: "2020-02-15"
+      end: "2020-04-30"
+    year_2022_drawdown:
+      start: "2022-01-01"
+      end: "2022-12-31"
+
+risk:
+  confidence_levels: [0.95, 0.99]
+  monte_carlo_simulations: 10000
+
+volatility:
+  garch_target: SPY   # ticker (or "portfolio") the GARCH(1,1) model is fit to
